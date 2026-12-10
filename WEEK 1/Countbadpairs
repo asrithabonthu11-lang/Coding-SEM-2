@@ -1,0 +1,31 @@
+
+import java.util.*;
+
+public class Countbadpairs {
+
+    public static void main(String[] args) {
+
+        int[] nums = {4, 1, 3, 3};
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        long totalPairs = 0;
+        long goodPairs = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+
+            int key = nums[i] - i;
+
+            goodPairs += map.getOrDefault(key, 0);
+
+            map.put(key, map.getOrDefault(key, 0) + 1);
+
+        }
+
+        totalPairs = (long) nums.length * (nums.length - 1) / 2;
+
+        long badPairs = totalPairs - goodPairs;
+
+        System.out.println(badPairs);
+    }
+}
